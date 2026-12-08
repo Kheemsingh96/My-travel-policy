@@ -76,7 +76,19 @@ function FAQ() {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
+  const handleKeyDown = (index, e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleFAQ(index);
+    }
+  };
+
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -84,7 +96,7 @@ function FAQ() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     const currentSection = sectionRef.current;
@@ -102,6 +114,7 @@ function FAQ() {
 
   return (
     <section
+      id="faq"
       ref={sectionRef}
       className={`faq-section ${isVisible ? "visible" : ""}`}
     >
@@ -116,11 +129,15 @@ function FAQ() {
                 activeIndex === index ? "active" : ""
               }`}
               onClick={() => toggleFAQ(index)}
+              onKeyDown={(e) => handleKeyDown(index, e)}
+              role="button"
+              tabIndex={0}
+              aria-expanded={activeIndex === index}
             >
               <div className="faq-question">
                 <h3>{faq.question}</h3>
 
-                <span className="faq-icon">
+                <span className="faq-icon" aria-hidden="true">
                   <svg
                     width="24"
                     height="24"

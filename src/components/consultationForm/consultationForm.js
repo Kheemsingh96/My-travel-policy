@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
+import { LuUserRound, LuCircleAlert } from "react-icons/lu";
+import { buildApiUrl, parseJsonResponse } from "../../config/api";
 import "./consultationForm.css";
 
 import checkRed from "../../assets/images/tick2.png";
@@ -12,11 +14,6 @@ import phoneWhite from "../../assets/images/call.png";
 import lightning from "../../assets/images/light.png";
 import shield from "../../assets/images/shild.png";
 
-import expertImg1 from "../../assets/images/1.png";
-import expertImg2 from "../../assets/images/2.png";
-import expertImg3 from "../../assets/images/24px.png";
-import expertImg4 from "../../assets/images/review.png";
-
 const TEMP_EMAIL_DOMAINS = [
   "tempmail",
   "10minutemail",
@@ -25,48 +22,55 @@ const TEMP_EMAIL_DOMAINS = [
   "yopmail"
 ];
 
+const REVIEWS = [
+  {
+    name: "Aarav Malhotra",
+    text: "My Travel Policy helped me choose the right travel insurance clearly. No pressure, honest advice, and quick support throughout the entire process."
+  },
+  {
+    name: "Amit Sharma",
+    text: "Very professional experience with My Travel Policy. Experts explained plans simply and helped me avoid unnecessary coverage and extra costs."
+  },
+  {
+    name: "Priya Kapoor",
+    text: "Trusted guidance from My Travel Policy made insurance decisions easy. Clear explanations, fast responses, and genuinely helpful experts who focused on my needs."
+  },
+  {
+    name: "Rahul Verma",
+    text: "My Travel Policy provided unbiased advice and compared plans properly. I felt confident choosing a policy that fits my family’s travel needs."
+  }
+];
+
 function ConsultationForm({ onClose }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [countryData, setCountryData] = useState({ countryCode: "in", dialCode: "91" });
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const scrollYRef = useRef(0);
   const navigate = useNavigate();
 
-  const reviews = [
-    {
-      name: "Jordan Smith",
-      image: expertImg1,
-      text: "PolicyExpert helped me choose the right insurance clearly. No pressure, honest advice, and quick support throughout the entire process."
-    },
-    {
-      name: "Amit Sharma",
-      image: expertImg2,
-      text: "Very professional experience with PolicyExpert. Experts explained plans simply and helped me avoid unnecessary coverage and extra costs."
-    },
-    {
-      name: "Priya Kapoor",
-      image: expertImg3,
-      text: "Trusted guidance from PolicyExpert made insurance decisions easy. Clear explanations, fast responses, and genuinely helpful experts who focused on my needs."
-    },
-    {
-      name: "Rahul Verma",
-      image: expertImg4,
-      text: "PolicyExpert provided unbiased advice and compared plans properly. I felt confident choosing a policy that fits my family’s needs."
-    }
-  ];
-
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentReviewIndex((prev) =>
-        prev === reviews.length - 1 ? 0 : prev + 1
+        prev === REVIEWS.length - 1 ? 0 : prev + 1
       );
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [reviews.length]);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
   useEffect(() => {
     scrollYRef.current = window.scrollY || 0;
@@ -89,48 +93,57 @@ function ConsultationForm({ onClose }) {
     };
   }, []);
 
-  const isTempEmail = (email) =>
-    TEMP_EMAIL_DOMAINS.some((domain) => email.includes(domain));
+  const isTempEmail = (value) => {
+    const domainPart = value.trim().toLowerCase().split("@")[1] || "";
+    return TEMP_EMAIL_DOMAINS.some((domain) => domainPart.includes(domain));
+  };
 
   const validateForm = () => {
     let tempErrors = {};
     let isValid = true;
 
+    const trimmedName = name.trim();
     const nameRegex = /^[a-zA-Z\s]+$/;
-    if (!name.trim()) {
+    if (!trimmedName) {
       tempErrors.name = "Full Name is required";
       isValid = false;
-    } else if (name.trim().length < 3) {
+    } else if (trimmedName.length < 3) {
       tempErrors.name = "Name must be at least 3 characters";
       isValid = false;
-    } else if (!nameRegex.test(name)) {
+    } else if (!nameRegex.test(trimmedName)) {
       tempErrors.name = "Name should contain letters only";
       isValid = false;
     }
 
-    if (!email) {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
       tempErrors.email = "Email Address is required";
       isValid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       tempErrors.email = "Invalid email format";
       isValid = false;
-    } else if (isTempEmail(email)) {
+    } else if (isTempEmail(trimmedEmail)) {
       tempErrors.email = "Temporary emails are not allowed";
       isValid = false;
     }
 
-    const dialCodeLength = countryData.dialCode ? countryData.dialCode.length : 0;
-    const actualPhoneNumberLength = phone.length - dialCodeLength;
-    const actualPhoneNumber = phone.substring(dialCodeLength);
+    const dialCode = countryData?.dialCode || "";
+    const dialCodeLength = dialCode.length;
+    const cleanPhone = (phone || "").replace(/\D/g, "");
+    const actualPhoneNumberLength = cleanPhone.length - dialCodeLength;
+    const actualPhoneNumber = cleanPhone.substring(dialCodeLength);
 
-    if (!phone || actualPhoneNumberLength < 4) {
+    if (!cleanPhone || actualPhoneNumberLength < 4) {
       tempErrors.phone = "Mobile Number is required";
       isValid = false;
     } else if (/^0+$/.test(actualPhoneNumber)) {
       tempErrors.phone = "Invalid mobile number";
       isValid = false;
-    } else if (countryData.countryCode === 'in') {
-      if (actualPhoneNumberLength !== 10 || ["0", "1", "2", "3", "4", "5"].includes(actualPhoneNumber[0])) {
+    } else if (countryData?.countryCode === "in") {
+      if (
+        actualPhoneNumberLength !== 10 ||
+        ["0", "1", "2", "3", "4", "5"].includes(actualPhoneNumber[0])
+      ) {
         tempErrors.phone = "Enter a valid 10-digit Indian mobile number";
         isValid = false;
       }
@@ -145,19 +158,67 @@ function ConsultationForm({ onClose }) {
     return isValid;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     if (validateForm()) {
-      navigate("/thanks", { state: { fullName: name } });
-      if (onClose) onClose();
+      setIsSubmitting(true);
+      try {
+        const response = await fetch(buildApiUrl("/api/save_consultation.php"), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            phone,
+          }),
+        });
+
+        const result = await parseJsonResponse(response);
+
+        if (result.status === "success") {
+          navigate("/thanks", { state: { fullName: name.trim() } });
+          if (onClose) onClose();
+        } else {
+          alert("Error: " + (result.message || "Unable to submit request."));
+        }
+      } catch (error) {
+        console.error(error);
+        alert(
+          error?.status
+            ? error.message
+            : "Failed to connect to the server. Please check your connection."
+        );
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
   return (
-    <div className="consult-overlay">
+    <div
+      className="consult-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="consult-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && onClose) {
+          onClose();
+        }
+      }}
+    >
       <div className="consult-box">
-        <button className="close-btn" onClick={onClose}>×</button>
+        <button
+          type="button"
+          className="close-btn"
+          onClick={onClose}
+          aria-label="Close consultation form"
+        >
+          ×
+        </button>
 
         <div className="consult-left">
           <h3 className="left-heading">
@@ -171,7 +232,7 @@ function ConsultationForm({ onClose }) {
               "One-on-one guidance from buying to claim support, always."
             ].map((text, i) => (
               <li key={i}>
-                <img src={checkRed} alt="" className="check-icon" />
+                <img src={checkRed} alt="" aria-hidden="true" className="check-icon" />
                 <span>{text}</span>
               </li>
             ))}
@@ -180,46 +241,48 @@ function ConsultationForm({ onClose }) {
           <div className="social-proof-container">
             <div className="review-box">
               <div className="review-top-row">
-                <img src={reviewAvatar} alt="" className="single-avatar" />
-                <img src={star} alt="" className="stars-image" />
+                <img src={reviewAvatar} alt="25k+ Customer Review" className="single-avatar" />
+                <img src={star} alt="5 star rating" className="stars-image" />
               </div>
               <p className="review-text">25k+ Customer Review</p>
             </div>
 
             <div className="expert-group-box">
-              <img src={users} alt="" className="group-image" />
+              <img src={users} alt="20+ Expert Support" className="group-image" />
               <span className="expert-text">20+ Expert Support</span>
             </div>
           </div>
 
           <div className="expert-card">
             <div key={currentReviewIndex} className="review-content-animate">
-              <img
-                src={reviews[currentReviewIndex].image}
-                alt=""
-                className="card-avatar"
-              />
-              <h4>{reviews[currentReviewIndex].name}</h4>
-              <img src={star} alt="" className="stars-image-small" />
+              <span className="card-avatar-icon" aria-hidden="true">
+                <LuUserRound />
+              </span>
+              <h4>{REVIEWS[currentReviewIndex].name}</h4>
+              <img src={star} alt="5 star rating" className="stars-image-small" />
               <p className="card-review">
-                {reviews[currentReviewIndex].text}
+                {REVIEWS[currentReviewIndex].text}
               </p>
             </div>
           </div>
         </div>
 
         <div className="consult-right">
-          <h2>Dedicated Insurance Experts Helping You Make Smarter Decisions</h2>
+          <h2 id="consult-modal-title">
+            Dedicated Insurance Experts Helping You Make Smarter Decisions
+          </h2>
           <p className="sub-heading">
             Certified experts help you compare the right plans with clear,
             honest guidance — no sales pressure, just protection that fits your needs.
           </p>
 
-          <form className="main-form" onSubmit={handleSubmit}>
+          <form className="main-form" onSubmit={handleSubmit} noValidate>
             
             <div className="input-block">
               <input
                 type="text"
+                aria-label="Full Name"
+                autoComplete="name"
                 placeholder="Full Name"
                 className={`form-input ${errors.name ? "input-error" : ""}`}
                 value={name}
@@ -228,12 +291,19 @@ function ConsultationForm({ onClose }) {
                   if (errors.name) setErrors({ ...errors, name: "" });
                 }}
               />
-              {errors.name && <div className="error-message">{errors.name}</div>}
+              {errors.name && (
+                <div className="error-message" role="alert">
+                  <LuCircleAlert aria-hidden="true" />
+                  <span>{errors.name}</span>
+                </div>
+              )}
             </div>
 
             <div className="input-block">
               <input
                 type="email"
+                aria-label="Email Address"
+                autoComplete="email"
                 placeholder="Email Address"
                 className={`form-input ${errors.email ? "input-error" : ""}`}
                 value={email}
@@ -242,7 +312,12 @@ function ConsultationForm({ onClose }) {
                   if (errors.email) setErrors({ ...errors, email: "" });
                 }}
               />
-              {errors.email && <div className="error-message">{errors.email}</div>}
+              {errors.email && (
+                <div className="error-message" role="alert">
+                  <LuCircleAlert aria-hidden="true" />
+                  <span>{errors.email}</span>
+                </div>
+              )}
             </div>
 
             <div className="input-block">
@@ -251,32 +326,38 @@ function ConsultationForm({ onClose }) {
                 value={phone}
                 onChange={(val, country) => {
                   setPhone(val);
-                  setCountryData(country);
+                  if (country) setCountryData(country);
                   if (errors.phone) setErrors({ ...errors, phone: "" });
                 }}
                 enableSearch
                 placeholder="Mobile Number"
+                inputProps={{ "aria-label": "Mobile Number", autoComplete: "tel" }}
                 inputClass={`custom-phone-input ${errors.phone ? "input-error" : ""}`}
                 buttonClass="custom-flag-dropdown"
                 dropdownStyle={{ zIndex: 1001 }}
               />
-              {errors.phone && <div className="error-message">{errors.phone}</div>}
+              {errors.phone && (
+                <div className="error-message" role="alert">
+                  <LuCircleAlert aria-hidden="true" />
+                  <span>{errors.phone}</span>
+                </div>
+              )}
             </div>
 
-            <button type="submit" className="submit-btn">
-              <img src={phoneWhite} alt="" className="btn-icon" />
-              Free Call with Expert
+            <button type="submit" className="submit-btn" disabled={isSubmitting}>
+              <img src={phoneWhite} alt="" aria-hidden="true" className="btn-icon" />
+              {isSubmitting ? "Submitting..." : "Free Call with Expert"}
             </button>
             
           </form>
 
           <div className="form-meta">
             <div className="meta-item">
-              <img src={lightning} alt="" className="meta-icon" />
+              <img src={lightning} alt="" aria-hidden="true" className="meta-icon" />
               <span>Completed in under 30 seconds</span>
             </div>
             <div className="meta-item">
-              <img src={shield} alt="" className="meta-icon" />
+              <img src={shield} alt="" aria-hidden="true" className="meta-icon" />
               <span>No spam. No sales pressure.</span>
             </div>
           </div>

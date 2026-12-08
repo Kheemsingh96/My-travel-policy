@@ -9,6 +9,11 @@ function Protection() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -17,7 +22,7 @@ function Protection() {
         }
       },
       {
-        threshold: 0.2,
+        threshold: 0.05,
       }
     );
 
@@ -36,6 +41,7 @@ function Protection() {
 
   return (
     <section
+      id="about-us"
       ref={sectionRef}
       className={`protection-section ${isVisible ? "visible" : ""}`}
     >
@@ -43,8 +49,10 @@ function Protection() {
         <div className="protection-image-wrapper">
           <img
             src={travelIllustration}
-            alt="Travel Protection"
+            alt="International travel insurance protection illustration"
             className="main-illustration"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -64,18 +72,18 @@ function Protection() {
 
           <ul className="protection-list">
             <li>
-              <img src={checkIcon} alt="check" className="list-icon" />
+              <img src={checkIcon} alt="" aria-hidden="true" className="list-icon" loading="lazy" decoding="async" />
               <span>Medical and dental emergency coverage overseas</span>
             </li>
             <li>
-              <img src={checkIcon} alt="check" className="list-icon" />
+              <img src={checkIcon} alt="" aria-hidden="true" className="list-icon" loading="lazy" decoding="async" />
               <span>
                 Protection against trip delays, baggage loss, and passport
                 issues
               </span>
             </li>
             <li>
-              <img src={checkIcon} alt="check" className="list-icon" />
+              <img src={checkIcon} alt="" aria-hidden="true" className="list-icon" loading="lazy" decoding="async" />
               <span>Access to 1 lakh+ cashless hospitals worldwide</span>
             </li>
           </ul>

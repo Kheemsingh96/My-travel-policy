@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: 100000;
   padding: 20px 40px;
 }
 
@@ -44,7 +44,7 @@
 
 .consult-box .consult-left {
   width: 50%;
-  background: #F6FCFE;
+  background: #F9F9F9;
   padding: 30px;
   display: flex;
   flex-direction: column;
@@ -55,7 +55,7 @@
 .consult-box .left-heading {
   font-size: 20px;
   font-weight: 600;
-  color: #273846;
+  color: #00346A;
   margin-bottom: 16px;
   line-height: 30px;
   margin-top: 0;
@@ -72,7 +72,7 @@
   gap: 10px;
   margin-bottom: 12px;
   font-size: 14px;
-  color: #273846;
+  color: #00346A;
   line-height: 1.4;
 }
 
@@ -114,7 +114,7 @@
 .consult-box .review-text {
   font-size: 13px;
   font-weight: 600;
-  color: #273846;
+  color: #00346A;
   margin-top: 4px;
 }
 
@@ -131,7 +131,7 @@
 .consult-box .expert-text {
   font-size: 13px;
   font-weight: 600;
-  color: #273846;
+  color: #00346A;
   white-space: nowrap;
 }
 
@@ -141,7 +141,7 @@
   border-radius: 20px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(70, 133, 196, 0.15);
+  box-shadow: 0 10px 30px rgba(4, 21, 39, 0.15);
   min-height: 140px;
   display: flex;
   flex-direction: column;
@@ -163,7 +163,7 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, rgba(70, 133, 196, 0.14) 0%, rgba(70, 133, 196, 0.90) 50%, rgba(70, 133, 196, 0.14) 100%);
+  background: linear-gradient(90deg, rgba(3, 21, 39, 0.14) 0%, rgba(70, 133, 196, 0.90) 50%, rgba(70, 133, 196, 0.14) 100%);
   opacity: 0.5;
   transition: opacity 0.3s ease-in-out;
 }
@@ -172,29 +172,37 @@
   opacity: 1;
 }
 
-.consult-box .card-avatar {
-  width: 56px;
-  height: 56px;
+.consult-box .card-avatar-icon {
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  margin-bottom: 2px;
-  object-fit: cover;
+  margin: 0 auto 10px;
+  background: #F0F6FC;
+  color: #00346A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  border: 1.5px solid #D6E6F7;
+  box-shadow: 0 4px 12px rgba(0, 52, 106, 0.08);
+  flex-shrink: 0;
 }
 
 .consult-box .expert-card h4 {
   font-size: 18px;
   font-weight: 600;
   color: #273846;
-  margin-bottom: 5px;
+  margin: 0 0 4px;
 }
 
 .consult-box .stars-image-small {
   height: 18px;
-  margin: 6px 0 8px;
+  margin: 4px 0 10px;
 }
 
 .consult-box .card-review {
   font-size: 13px;
-  color: #585D6A;
+  color: #00346A;
   line-height: 1.6;
   margin: 0;
   min-height: 90px;
@@ -228,7 +236,7 @@
 .consult-box .consult-right h2 {
   font-size: 26px;
   font-weight: 600;
-  color: #273846;
+  color: #00346A;
   margin-bottom: 10px;
   line-height: 40px;
   margin-top: 0;
@@ -248,40 +256,61 @@
 }
 
 .error-message {
-  color: #e74c3c;
-  font-size: 12px;
-  margin-top: 8px !important;
+  color: #dc2626;
+  font-size: 12.5px;
+  margin-top: 6px !important;
   margin-bottom: 0 !important;
   text-align: left !important;
   font-weight: 500;
   padding-left: 2px;
-  line-height: 1.2;
+  line-height: 1.35;
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.react-tel-input .form-control.input-error {
-  border: 1px solid #e74c3c !important;
+.error-message svg {
+  flex-shrink: 0;
+  font-size: 14px;
 }
+
+.consult-box .form-input.input-error,
+.react-tel-input .form-control.input-error {
+  border: 1px solid #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+
 .consult-box .form-input {
   width: 100%;
-  background: #F8FBFF;
-  border: 1px solid #E6EFF8;
+  background: #ffffff;
+  border: 1px solid #CBD5E1;
   border-radius: 8px;
   padding: 16px;
   font-size: 15px;
   outline: none;
-  color: #1f2937;
+  color: #00346A; 
   height: 50px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .consult-box .form-input::placeholder {
-  color: #148CAD;
-  opacity: .7;
+  color: #64748B;
+  opacity: 1;
 }
 
 .consult-box .form-input:focus {
   background: #fff;
-  border-color: #3B82F6;
+  border-color: #00346A;
+  outline: none;
+  box-shadow: none;
+}
+
+.consult-box .form-input:-webkit-autofill,
+.react-tel-input .custom-phone-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #00346A !important;
 }
 
 .consult-box .phone-input-wrapper {
@@ -294,26 +323,50 @@
   width: 100% !important;
 }
 
+
 .react-tel-input .custom-phone-input {
   width: 100% !important;
   height: 50px !important;
-  background: #F8FBFF !important;
-  border: 1px solid #E6EFF8 !important;
+  background: #ffffff !important; 
+  border: 1px solid #CBD5E1 !important; 
   border-radius: 8px !important;
   font-size: 15px !important;
   padding-left: 58px !important;
-  color: #1f2937 !important;
+  color: #00346A !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+.react-tel-input .custom-phone-input::placeholder {
+  color: #64748B !important;
+  opacity: 1 !important;
+}
+
+.react-tel-input .custom-phone-input:focus {
+  border-color: #00346A !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 .react-tel-input .custom-flag-dropdown {
   background: transparent !important;
   border: none !important;
-  border-right: 1px solid #E6EFF8 !important;
+  border-right: 1px solid #CBD5E1 !important; 
   border-radius: 8px 0 0 8px !important;
   position: absolute !important;
   top: 1px !important;
   bottom: 1px !important;
   left: 1px !important;
+}
+
+.react-tel-input .custom-flag-dropdown.open,
+.react-tel-input .custom-flag-dropdown.open .selected-flag,
+.react-tel-input .selected-flag:hover,
+.react-tel-input .selected-flag:focus {
+  background: #F8FAFC !important;
+  outline: none !important;
 }
 
 .react-tel-input .selected-flag {
@@ -322,10 +375,11 @@
   border-radius: 8px 0 0 8px !important;
 }
 
+
 .consult-box .submit-btn {
   margin-top: 10px;
   padding: 15px;
-  background: #4685C4;
+  background: #00346A; 
   color: #fff;
   border: none;
   border-radius: 8px !important; 
@@ -337,10 +391,11 @@
   gap: 10px;
   cursor: pointer;
   width: 100%;
+  transition: background 0.3s ease;
 }
 
 .consult-box .submit-btn:hover {
-  background: #357bd8;
+  background: #002855; /* Slightly darker shade for hover */
 }
 
 .consult-box .btn-icon {
@@ -383,7 +438,7 @@
   }
 }
 
-@media (min-width: 375px) and (max-width: 575px) {
+@media (max-width: 575px) {
   .consult-overlay {
     align-items: flex-start;
     overflow-y: auto;
@@ -522,9 +577,11 @@
     padding: 15px;
   }
 
-  .consult-box .card-avatar {
+  .consult-box .card-avatar,
+  .consult-box .card-avatar-icon {
     width: 45px;
     height: 45px;
+    font-size: 20px;
   }
 
   .consult-box .expert-card h4 {
@@ -670,9 +727,11 @@
     padding: 20px;
   }
 
-  .consult-box .card-avatar {
+  .consult-box .card-avatar,
+  .consult-box .card-avatar-icon {
     width: 50px;
     height: 50px;
+    font-size: 22px;
   }
 
   .consult-box .expert-card h4 {
@@ -817,9 +876,11 @@
     padding: 25px;
   }
 
-  .consult-box .card-avatar {
+  .consult-box .card-avatar,
+  .consult-box .card-avatar-icon {
     width: 56px;
     height: 56px;
+    font-size: 24px;
   }
 
   .consult-box .expert-card h4 {
@@ -962,9 +1023,11 @@
     min-height: 140px;
   }
 
-  .consult-box .card-avatar {
+  .consult-box .card-avatar,
+  .consult-box .card-avatar-icon {
     width: 56px;
     height: 56px;
+    font-size: 24px;
   }
 
   .consult-box .expert-card h4 {
@@ -1107,9 +1170,11 @@
     min-height: 140px;
   }
 
-  .consult-box .card-avatar {
+  .consult-box .card-avatar,
+  .consult-box .card-avatar-icon {
     width: 60px;
     height: 60px;
+    font-size: 26px;
   }
 
   .consult-box .expert-card h4 {
@@ -1252,9 +1317,11 @@
     min-height: 150px;
   }
 
-  .consult-box .card-avatar {
+  .consult-box .card-avatar,
+  .consult-box .card-avatar-icon {
     width: 64px;
     height: 64px;
+    font-size: 28px;
   }
 
   .consult-box .expert-card h4 {

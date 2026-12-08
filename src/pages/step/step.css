@@ -1,22 +1,23 @@
-.life-step {
+.ls-main-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 16px;
+  padding: 40px 24px;
   position: relative;
   background: radial-gradient(
     circle at bottom center,
-    rgba(70, 133, 196, 0.18),
-    rgba(70, 133, 196, 0.06),
-    #F6FCFE 70%
+    rgba(0, 52, 106, 0.15),
+    rgba(0, 52, 106, 0.05),
+    #FCF9F6 70%
   );
-  overflow: hidden;
+  overflow-x: clip;
+  box-sizing: border-box;
   font-family: 'Inter', sans-serif;
 }
 
-.step-bg-circle {
+.ls-bg-decoration {
   position: absolute;
   left: 50%;
   bottom: -260px;
@@ -26,244 +27,688 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(70, 133, 196, 0.18),
-    rgba(70, 133, 196, 0.06),
+    rgba(0, 52, 106, 0.15),
+    rgba(0, 52, 106, 0.05),
     transparent 70%
   );
   z-index: 0;
   pointer-events: none;
 }
 
-.life-step-box {
+.ls-content-card {
   width: 100%;
-  max-width: 700px;
+  max-width: 720px;
   background: #ffffff;
+  border: 1px solid #EBF1F5;
   border-radius: 22px;
-  padding: 20px 48px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  padding: 40px 44px;
+  box-shadow: 0 20px 50px rgba(0, 52, 106, 0.08);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  box-sizing: border-box;
   transition: box-shadow 0.3s ease;
   z-index: 1;
 }
 
-.life-step-box::after {
+.ls-content-card::after {
   content: "";
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 3px;
+  border-radius: 0 0 22px 22px;
   background: linear-gradient(
     90deg,
-    rgba(70, 133, 196, 0.14) 0%,
-    rgba(70, 133, 196, 0.9) 50%,
-    rgba(70, 133, 196, 0.14) 100%
+    rgba(0, 52, 106, 0.14) 0%,
+    rgba(0, 52, 106, 0.9) 50%,
+    rgba(0, 52, 106, 0.14) 100%
   );
-  opacity: 0.5;
+  opacity: 0.65;
   transition: opacity 0.3s ease;
 }
 
-.life-step-box:hover::after {
+.ls-content-card:hover::after {
   opacity: 1;
 }
 
-.life-step-box:hover {
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+.ls-content-card:hover {
+  box-shadow: 0 24px 60px rgba(0, 52, 106, 0.12);
 }
 
-.step-title {
+.ls-heading-title {
   text-align: center;
-  font-size: 35px;
+  font-size: 30px;
   font-weight: 600;
-  color: #273846;
-  margin-bottom: 60px;
+  line-height: 1.35;
+  color: #00346A;
+  margin-top: 0;
+  margin-bottom: 34px;
 }
 
-.step-form {
+.ls-entry-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px 30px; 
+  align-items: start;
+  gap: 22px 24px;
   text-align: left;
 }
 
-.full-width {
+.ls-full-width {
   grid-column: span 2;
   display: flex;
   flex-direction: column;
   text-align: left;
 }
 
-.field {
+.ls-field-group {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
   position: relative;
   text-align: left;
 }
 
-.field-label, .traveller-label {
-  font-size: 16px;
+.ls-input-label {
+  font-size: 15px;
   font-weight: 500;
-  color: #395166;
-  margin-bottom: 15px;
+  color: #5A6B7C;
+  margin-bottom: 9px;
   display: block;
   text-align: left;
+  line-height: 1.4;
 }
 
-.step-form input,
-.step-form select {
+.ls-smooth-input {
   padding: 12px 16px;
-  border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  border: 1px solid #CBD5E1;
   background: #ffffff;
   font-size: 15px;
   outline: none;
-  color: #334155;
+  color: #00346A;
   width: 100%;
-  height: 50px; 
+  height: 50px;
   box-sizing: border-box;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
   text-align: left;
+  cursor: pointer;
 }
 
-.step-form input::placeholder {
-  color: #94A3B8;
+.ls-smooth-input::placeholder {
+  color: #64748B;
   opacity: 1;
 }
 
-.step-form input:hover {
-  border-color: #4685C4;
-}
-
-.step-form input:focus {
+.ls-smooth-input:hover {
+  border-color: #00346A;
   background: #ffffff;
-  border-color: #4685C4;
-  box-shadow: 0 0 0 4px rgba(70, 133, 196, 0.1);
 }
 
-.input-error {
-  border-color: #ef4444 !important;
-  background-color: #fff5f5;
+.ls-smooth-input:focus,
+.ls-smooth-input.is-open {
+  background: #ffffff;
+  border-color: #00346A;
+  outline: none;
+  box-shadow: none;
 }
 
-.life-error-text {
-  font-size: 12px;
-  color: #ef4444;
-  margin-top: 4px;
-  display: block;
+.ls-smooth-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #00346A !important;
+}
+
+.ls-error-message {
+  font-size: 12.5px;
+  color: #dc2626;
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   font-weight: 500;
   text-align: left;
+  line-height: 1.35;
 }
 
-.input-with-icon {
+.ls-error-message svg {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* Country Search Combobox */
+.ls-country-combobox {
   position: relative;
   width: 100%;
 }
 
-.field-icon {
+.ls-country-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748B;
+  font-size: 17px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ls-country-input {
+  padding-left: 42px !important;
+  padding-right: 40px !important;
+  cursor: text;
+}
+
+.ls-country-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #00346A;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.ls-country-toggle svg {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.ls-country-toggle svg.rotated {
+  transform: rotate(180deg);
+}
+
+.ls-country-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #D5E0EC;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 52, 106, 0.14);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  z-index: 60;
+}
+
+.ls-country-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #273846;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ls-country-option:focus,
+.ls-country-option:focus-visible,
+.ls-country-option:active {
+  outline: none;
+  box-shadow: none;
+}
+
+.ls-country-option.is-highlighted,
+.ls-country-option:hover {
+  background: #F0F6FC;
+  color: #00346A;
+}
+
+.ls-country-option.is-selected {
+  background: #00346A;
+  color: #ffffff;
+}
+
+.ls-country-option.is-selected.is-highlighted,
+.ls-country-option.is-selected:hover {
+  background: #002855;
+  color: #ffffff;
+}
+
+.ls-country-check {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.ls-country-empty {
+  padding: 14px 12px;
+  font-size: 14px;
+  color: #64748B;
+  text-align: center;
+}
+
+/* Custom Calendar DatePicker */
+.ls-datepicker-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.ls-date-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 42px;
+  font-weight: 500;
+}
+
+.ls-date-trigger.is-placeholder span {
+  color: #64748B;
+  font-weight: 400;
+}
+
+.ls-calendar-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 300px;
+  background: #ffffff;
+  border: 1px solid #D5E0EC;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 52, 106, 0.16);
+  padding: 16px;
+  z-index: 65;
+  box-sizing: border-box;
+}
+
+.ls-calendar-popover.align-right {
+  left: auto;
+  right: 0;
+}
+
+.ls-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.ls-cal-month-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #00346A;
+}
+
+.ls-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #ffffff;
+  color: #00346A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ls-cal-nav-btn:hover:not(:disabled) {
+  background: #F0F6FC;
+  border-color: #00346A;
+}
+
+.ls-cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ls-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.ls-calendar-weekdays span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  padding: 4px 0;
+}
+
+.ls-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.ls-cal-empty {
+  height: 34px;
+}
+
+.ls-cal-day {
+  height: 34px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #273846;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ls-cal-day:hover:not(:disabled):not(.is-selected) {
+  background: #F0F6FC;
+  color: #00346A;
+}
+
+.ls-cal-day.is-today:not(.is-selected) {
+  border-color: #FF8906;
+  color: #00346A;
+  font-weight: 600;
+}
+
+.ls-cal-day.is-in-range:not(.is-selected) {
+  background: #EAF2FB;
+  color: #00346A;
+}
+
+.ls-cal-day.is-selected {
+  background: #00346A;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ls-cal-day.is-disabled {
+  color: #CBD5E1;
+  cursor: not-allowed;
+}
+
+.ls-icon-input-wrapper {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+}
+
+.ls-input-icon {
   position: absolute;
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #4685C4;
+  color: #00346A;
   font-size: 18px;
   pointer-events: none;
+  transition: color 0.3s ease;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
-  display: none;
-  -webkit-appearance: none;
+.ls-icon-input-wrapper:hover .ls-input-icon {
+  color: #001f3f;
 }
 
-input[type="date"] {
-  position: relative;
-}
-
-.gender-wrap {
+.ls-traveller-options {
   display: flex;
   gap: 12px;
 }
 
-.gender-wrap button {
+.ls-traveller-options button {
   flex: 1;
   padding: 12px 0;
-  border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  border: 1px solid #CBD5E1;
   background: #ffffff;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
-  color: #334155;
-  transition: all 0.3s ease;
+  color: #5A6B7C;
+  transition: all 0.2s ease;
   height: 48px;
   text-align: center;
+  outline: none;
 }
 
-.gender-wrap button:not(.active):hover {
+.ls-traveller-options button:not(.ls-option-active):hover {
   background: #F8FBFF;
-  border-color: #4685C4;
-  color: #4685C4;
+  border-color: #00346A;
+  color: #00346A;
+  transform: translateY(-1px);
 }
 
-.gender-wrap .active {
-  background: #4685C4;
+.ls-traveller-options .ls-option-active {
+  background: #00346A;
   color: #ffffff;
-  border-color: #4685C4;
+  border-color: #00346A;
+  box-shadow: 0 4px 10px rgba(0, 52, 106, 0.2);
 }
 
-.step-footer {
+.ls-form-footer {
   grid-column: span 2;
   display: flex;
   justify-content: flex-end;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
-.next-btn {
+.ls-submit-btn {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   padding: 14px 40px;
-  background: #4685C4;
+  background: #00346A;
   color: #ffffff;
   border: none;
   border-radius: 30px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
 }
 
-.next-btn svg {
+.ls-submit-btn svg {
   font-size: 14px;
 }
 
-.next-btn:hover {
-  background: #357bd8;
-  box-shadow: 0 8px 20px rgba(53, 123, 216, 0.25);
+.ls-submit-btn:hover {
+  background: #002347;
+  box-shadow: 0 8px 20px rgba(0, 52, 106, 0.25);
   transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
-  .life-step-box {
-    padding: 30px 20px;
+.ls-submit-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 575px) {
+  .ls-main-container {
+    padding: 24px 16px !important;
   }
 
-  .step-form {
-    grid-template-columns: 1fr;
+  .ls-content-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .ls-content-card::after {
+    border-radius: 0 0 18px 18px;
+  }
+
+  .ls-heading-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .ls-entry-form {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .ls-full-width {
+    grid-column: span 1 !important;
+  }
+
+  .ls-form-footer {
+    grid-column: span 1 !important;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .ls-submit-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 0;
+  }
+
+  .ls-traveller-options {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ls-traveller-options button {
+    flex: 1 1 28%;
+    min-width: 76px;
+    font-size: 13.5px;
+    padding: 10px 0;
+    height: 44px;
+  }
+
+  .ls-smooth-input {
+    height: 46px;
+    font-size: 14.5px;
+  }
+
+  .ls-calendar-popover,
+  .ls-calendar-popover.align-right {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .ls-input-label {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 768px) {
+  .ls-main-container {
+    padding: 32px 24px !important;
+  }
+
+  .ls-content-card {
+    padding: 34px 30px;
+    max-width: 540px;
+  }
+
+  .ls-heading-title {
+    font-size: 27px;
+    margin-bottom: 28px;
+  }
+
+  .ls-entry-form {
+    grid-template-columns: 1fr !important;
     gap: 20px;
   }
 
-  .full-width {
-    grid-column: span 1;
+  .ls-full-width {
+    grid-column: span 1 !important;
   }
 
-  .gender-wrap {
-    flex-wrap: wrap;
-    gap: 8px;
+  .ls-form-footer {
+    grid-column: span 1 !important;
+    justify-content: center;
   }
 
-  .gender-wrap button {
-    flex: 1 1 40%;
+  .ls-submit-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 0;
+  }
+
+  .ls-traveller-options button {
+    font-size: 14px;
+  }
+
+  .ls-smooth-input {
+    height: 48px;
+  }
+
+  .ls-calendar-popover,
+  .ls-calendar-popover.align-right {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ls-main-container {
+    padding: 40px 32px !important;
+  }
+
+  .ls-content-card {
+    max-width: 660px;
+    padding: 36px 40px;
+  }
+
+  .ls-heading-title {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  .ls-entry-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+  }
+
+  .ls-traveller-options button {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .ls-content-card {
+    max-width: 720px;
+    padding: 40px 44px;
+  }
+
+  .ls-heading-title {
+    font-size: 30px;
+    line-height: 1.35;
+    margin-top: 0;
+    margin-bottom: 34px;
+  }
+
+  .ls-input-label {
+    font-size: 15px;
+    margin-bottom: 9px;
+  }
+
+  .ls-smooth-input {
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .ls-submit-btn {
+    padding: 14px 40px;
+    font-size: 16px;
   }
 }

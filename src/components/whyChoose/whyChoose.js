@@ -2,16 +2,21 @@ import React, { useEffect, useRef, useState } from "react";
 import "./whyChoose.css";
 
 import questionIllustration from "../../assets/images/image-1.png";
-import visaIcon from "../../assets/images/passport (1) 1.png";
-import claimIcon from "../../assets/images/insurance 1.png";
+import visaIcon from "../../assets/images/check 1.png";
+import claimIcon from "../../assets/images/claim 1.png";
 import ambulanceIcon from "../../assets/images/ambulance 1.png";
-import supportIcon from "../../assets/images/security 1.png";
+import supportIcon from "../../assets/images/customer-service.png";
 
 function WhyChoose() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -19,7 +24,7 @@ function WhyChoose() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.05 }
     );
 
     const currentSection = sectionRef.current;
@@ -37,6 +42,7 @@ function WhyChoose() {
 
   return (
     <section
+      id="claims"
       ref={sectionRef}
       className={`why-choose-section ${isVisible ? "visible" : ""}`}
     >
@@ -55,8 +61,10 @@ function WhyChoose() {
             <div className="feature-item">
               <img
                 src={visaIcon}
-                alt="Visa Compliance"
+                alt="Visa compliance travel insurance icon"
                 className="feature-icon visa-icon"
+                loading="lazy"
+                decoding="async"
               />
               <div className="feature-text">
                 <h3>Visa Compliance</h3>
@@ -70,8 +78,10 @@ function WhyChoose() {
             <div className="feature-item">
               <img
                 src={claimIcon}
-                alt="Easy Claims"
+                alt="Easy travel insurance claims icon"
                 className="feature-icon claim-icon"
+                loading="lazy"
+                decoding="async"
               />
               <div className="feature-text">
                 <h3>Easy Claims</h3>
@@ -86,8 +96,10 @@ function WhyChoose() {
           <div className="features-column center-column">
             <img
               src={questionIllustration}
-              alt="Why Choose Us"
+              alt="Why millions trust My Travel Policy illustration"
               className="center-illustration"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -95,8 +107,10 @@ function WhyChoose() {
             <div className="feature-item">
               <img
                 src={ambulanceIcon}
-                alt="Medical Emergencies"
+                alt="Overseas medical emergencies coverage icon"
                 className="feature-icon ambulance-icon"
+                loading="lazy"
+                decoding="async"
               />
               <div className="feature-text">
                 <h3>Medical Emergencies</h3>
@@ -110,8 +124,10 @@ function WhyChoose() {
             <div className="feature-item">
               <img
                 src={supportIcon}
-                alt="24x7 Support"
+                alt="24x7 travel insurance customer support icon"
                 className="feature-icon support-icon"
+                loading="lazy"
+                decoding="async"
               />
               <div className="feature-text">
                 <h3>24×7 Support</h3>

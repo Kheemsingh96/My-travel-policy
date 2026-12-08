@@ -1,5 +1,5 @@
 .header {
-  background: #F6FCFE;
+  background: #F9F9F9;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -14,9 +14,30 @@
   position: relative;
 }
 
-.logo img {
-  height: 50px;
+.logo-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   cursor: pointer;
+}
+
+.logo-main {
+  font-size: 24px;
+  font-weight: 600;
+  color: #273846;
+  line-height: 1;
+}
+
+.logo-sub {
+  font-size: 16px;
+  font-weight: 500;
+  color: #273846;
+  margin-top: 4px;
+}
+
+.highlight {
+  color: #FF8906;
 }
 
 .header-right {
@@ -46,14 +67,14 @@
 
 .nav a:hover,
 .nav .nav-link:hover {
-  color: #4685C4;
+  color: #00346A;
 }
 
 .header-btn {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #4685C4;
+  background: #00346A;
   color: #ffffff;
   border: none;
   padding: 10px 16px;
@@ -69,7 +90,7 @@
 }
 
 .header-btn:hover {
-  background: #357bd8;
+  background: #004B99;
 }
 
 .hamburger {
@@ -94,14 +115,18 @@
 }
 
 @media (max-width: 1024px) {
-
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     touch-action: pan-y;
   }
 
-  .logo img {
-    height: 40px;
+  .logo-main {
+    font-size: 20px;
+  }
+
+  .logo-sub {
+    font-size: 12px;
+    margin-top: 2px;
   }
 
   .hamburger {
@@ -174,17 +199,21 @@
     position: fixed;
     top: 0;
     left: 0;
-    right: 280px;
+    right: 0;
     bottom: 0;
     background: rgba(0,0,0,0.03);
     z-index: 1045;
   }
 }
 
-@media (min-width: 375px) and (max-width: 575px) {
+@media (max-width: 575px) {
+  .logo-main {
+    font-size: 22px;
+  }
 
-  .logo img {
-    height: 36px;
+  .logo-sub {
+    font-size: 11px;
+    margin-top: 2px;
   }
 
   .hamburger {
@@ -220,9 +249,13 @@
 }
 
 @media (min-width: 576px) and (max-width: 768px) {
+  .logo-main {
+    font-size: 22px;
+  }
 
-  .logo img {
-    height: 40px;
+  .logo-sub {
+    font-size: 12px;
+    margin-top: 2px;
   }
 
   .hamburger {
@@ -248,9 +281,13 @@
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
+  .logo-main {
+    font-size: 26px;
+  }
 
-  .logo img {
-    height: 44px;
+  .logo-sub {
+    font-size: 13px;
+    margin-top: 2px;
   }
 
   .hamburger {
@@ -275,10 +312,24 @@
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1240px) {
+@media (min-width: 1025px) {
+  .header-container {
+    max-width: 1440px;
+    padding: 14px 48px;
+    box-sizing: border-box;
+  }
 
-  .logo img {
-    height: 46px;
+  .logo-main {
+    font-size: 26px;
+  }
+
+  .logo-sub {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+  .nav {
+    gap: 28px;
   }
 
   .nav a,
@@ -287,41 +338,7 @@
   }
 
   .header-btn {
-    font-size: 14px;
-    padding: 9px 14px;
-  }
-}
-
-@media (min-width: 1241px) and (max-width: 1439px) {
-
-  .logo img {
-    height: 48px;
-  }
-
-  .nav a,
-  .nav .nav-link {
-    font-size: 17px;
-  }
-
-  .header-btn {
     font-size: 15px;
-    padding: 10px 16px;
-  }
-}
-
-@media (min-width: 1620px) and (max-width: 1920px) {
-
-  .logo img {
-    height: 56px;
-  }
-
-  .nav a,
-  .nav .nav-link {
-    font-size: 18px;
-  }
-
-  .header-btn {
-    font-size: 17px;
-    padding: 12px 18px;
+    padding: 10px 18px;
   }
 }

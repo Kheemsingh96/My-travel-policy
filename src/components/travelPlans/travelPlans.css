@@ -1,6 +1,6 @@
 .plans-section {
   background-color: #ffffff;
-  padding: 80px 20px;
+  padding: 40px 20px;
   overflow: hidden;
 }
 
@@ -11,7 +11,7 @@
 }
 
 .plans-heading {
-  color: #23313E;
+  color: #00346A;
   font-size: 40px;
   font-weight: 700;
   margin-bottom: 60px;
@@ -31,7 +31,7 @@
 }
 
 .plan-card {
-  background: #ffffff;
+  background: #F9F9F9;
   border: 1px solid #EBF1F5;
   border-radius: 20px;
   padding: 20px 30px;
@@ -55,11 +55,7 @@
 .plans-section.visible .plan-card:nth-child(2) { animation-delay: 0.4s; }
 .plans-section.visible .plan-card:nth-child(3) { animation-delay: 0.6s; }
 
-.plan-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(74, 138, 211, 0.15);
-  border-color: #D6E4F0;
-}
+
 
 .card-image {
   margin-bottom: 25px;
@@ -106,7 +102,7 @@
 }
 
 .view-plans-btn {
-  background-color: #4A8AD3;
+  background-color: #00346A;
   color: white;
   border: none;
   padding: 14px 0;
@@ -119,7 +115,7 @@
 }
 
 .view-plans-btn:hover {
-  background-color: #357BD8;
+  background-color: #004B99;
 }
 
 @keyframes fadeUp {
@@ -136,24 +132,220 @@
   }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 575px) {
+  .plans-section {
+    padding: 20px 16px 40px;
+  }
+
+  .plans-container {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .plans-heading {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 42px;
+    margin-bottom: 30px;
+  }
+
   .plans-grid {
     flex-direction: column;
+    gap: 20px;
     align-items: center;
   }
-  
+
   .plan-card {
     max-width: 100%;
+    width: 100%;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+
+  .card-image {
+    height: 180px;
+    margin-bottom: 20px;
+  }
+
+  .solo-img, .family-img, .annual-img {
+    height: 100%; 
+    width: auto;
+    max-width: 100%;
+  }
+
+  .plan-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .plan-card p {
+    font-size: 14px;
+    line-height: 26px;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+
+  .view-plans-btn {
+    padding: 12px 0;
+    font-size: 14px;
   }
 }
 
-@media (max-width: 768px) {
+@media (min-width: 576px) and (max-width: 768px) {
+  .plans-section {
+    padding: 24px 20px 40px;
+  }
+
   .plans-heading {
-    font-size: 28px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 48px;
     margin-bottom: 40px;
   }
-  
+
+  .plans-grid {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+
   .plan-card {
-    padding: 30px 20px;
+    max-width: 500px;
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+  }
+
+  .card-image {
+    height: 220px;
+  }
+
+  .plan-card h3 {
+    font-size: 24px;
+  }
+
+  .plan-card p {
+    font-size: 16px;
+    line-height: 30px;
+  }
+
+  .view-plans-btn {
+    font-size: 16px;
+    padding: 14px 0;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .plans-section {
+    padding: 30px 30px 50px;
+  }
+
+  .plans-heading {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 60px;
+    margin-bottom: 50px;
+  }
+
+  .plans-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .plan-card {
+    max-width: 340px;
+    width: calc(50% - 15px);
+    flex-grow: 0;
+  }
+
+  .card-image {
+    height: 200px;
+  }
+
+  .solo-img, .family-img, .annual-img {
+    height: 100%;
+    width: auto;
+  }
+
+  .plan-card h3 {
+    font-size: 22px;
+  }
+
+  .plan-card p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+@media (min-width: 1025px) {
+  .plans-section {
+    padding: 64px 0;
+    box-sizing: border-box;
+  }
+
+  .plans-container {
+    max-width: 1440px;
+    padding: 0 48px;
+    box-sizing: border-box;
+  }
+
+  .plans-heading {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 0;
+    margin-bottom: 42px;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .plan-card {
+    max-width: 100%;
+    width: auto;
+    padding: 28px 26px;
+    box-sizing: border-box;
+  }
+
+  .card-image {
+    height: 195px;
+    margin-bottom: 20px;
+  }
+
+  .solo-img,
+  .family-img,
+  .annual-img {
+    max-height: 100%;
+    width: auto;
+    max-width: 210px;
+  }
+
+  .plan-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .plan-card p {
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 100%;
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+
+  .view-plans-btn {
+    font-size: 15px;
+    padding: 13px 0;
   }
 }

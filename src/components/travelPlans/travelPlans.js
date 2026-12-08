@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./travelPlans.css";
 
-import soloImage from "../../assets/images/travel-1.png";
+import soloImage from "../../assets/images/solo-travel.png";
 import familyImage from "../../assets/images/travel-2.png";
 import annualImage from "../../assets/images/travel-3.png";
 
@@ -12,6 +12,11 @@ function TravelPlans() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -19,7 +24,7 @@ function TravelPlans() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     const currentSection = sectionRef.current;
@@ -41,6 +46,7 @@ function TravelPlans() {
 
   return (
     <section
+      id="travel-plans"
       ref={sectionRef}
       className={`plans-section ${isVisible ? "visible" : ""}`}
     >
@@ -52,7 +58,13 @@ function TravelPlans() {
         <div className="plans-grid">
           <div className="plan-card">
             <div className="card-image">
-              <img src={soloImage} alt="Solo Travel" className="solo-img" />
+              <img
+                src={soloImage}
+                alt="Solo travel insurance coverage plan"
+                className="solo-img"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <h3>Solo Travel Coverage</h3>
             <p>
@@ -61,7 +73,7 @@ function TravelPlans() {
               disruptions, and baggage issues, letting you explore freely
               without unnecessary risks.
             </p>
-            <button className="view-plans-btn" onClick={handleViewPlans}>
+            <button type="button" className="view-plans-btn" onClick={handleViewPlans}>
               View Plans
             </button>
           </div>
@@ -70,8 +82,10 @@ function TravelPlans() {
             <div className="card-image">
               <img
                 src={familyImage}
-                alt="Family Travel"
+                alt="Family travel insurance protection plan"
                 className="family-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <h3>Family Travel Protection</h3>
@@ -80,7 +94,7 @@ function TravelPlans() {
               this plan ensures everyone is covered for health emergencies,
               travel delays, and unforeseen situations throughout the trip.
             </p>
-            <button className="view-plans-btn" onClick={handleViewPlans}>
+            <button type="button" className="view-plans-btn" onClick={handleViewPlans}>
               View Plans
             </button>
           </div>
@@ -89,8 +103,10 @@ function TravelPlans() {
             <div className="card-image">
               <img
                 src={annualImage}
-                alt="Annual Travel"
+                alt="Annual multi-trip international travel insurance plan"
                 className="annual-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <h3>Annual Travel Insurance Plan</h3>
@@ -100,7 +116,7 @@ function TravelPlans() {
               seamless coverage, fewer renewals, and reliable protection
               wherever your travels take you.
             </p>
-            <button className="view-plans-btn" onClick={handleViewPlans}>
+            <button type="button" className="view-plans-btn" onClick={handleViewPlans}>
               View Plans
             </button>
           </div>
